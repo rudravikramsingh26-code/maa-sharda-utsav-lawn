@@ -1369,35 +1369,126 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   <section class="invitation-section" id="invitation" aria-labelledby="invitationHeading">
     <div class="wrap invitation-grid">
       <div class="invitation-copy" data-reveal>
-        <div class="invitation-eyebrow">MAA SHARDA UTSAV LAWN <span>·</span> AN INVITATION</div>
-        <img class="invitation-wordmark" src="images/brand/maa-sharda-wordmark.svg" alt="माँ शारदा उत्सव लॉन" width="1400" height="300" loading="eager" decoding="async" fetchpriority="high">
+        <div class="invitation-eyebrow">MAA SHARDA UTSAV LAWN <span>·</span> AMBEDKAR NAGAR</div>
+        <img class="invitation-wordmark" src="images/brand/maa-sharda-logo-clean.png" alt="माँ शारदा उत्सव लॉन" width="975" height="226" loading="eager" decoding="async" fetchpriority="high">
         <h1 id="invitationHeading">A gracious beginning<br><em>to every celebration.</em></h1>
-        <p>Rooted in tradition and made for unforgettable gatherings, Maa Sharda Utsav Lawn welcomes you to celebrate life’s most meaningful moments.</p>
-        <a class="invitation-tour-btn" href="3d-venue.html" target="_blank" rel="noopener">Explore 3D Banquet <span aria-hidden="true">↗</span></a>
-        <div class="invitation-note">Take a closer look around the venue in our interactive 3D tour.</div>
+        <p>A distinguished destination for royal weddings, grand receptions, and sacred family gatherings — blending authentic hospitality with majestic architecture.</p>
+        <div class="invitation-action-row">
+          <a class="invitation-tour-btn" href="3d-venue.html" target="_blank" rel="noopener">Explore 3D Banquet <span aria-hidden="true">↗</span></a>
+          <a class="invitation-quick-btn" href="#quickTour">Quick Visual Tour ↓</a>
+        </div>
+        <div class="invitation-note">Designed for effortless browsing. Watch invitation film or skim full venue tour below.</div>
       </div>
 
       <div class="invitation-film-column" data-reveal>
-        <div class="invitation-film-frame">
+        <div class="invitation-film-frame" onclick="toggleInviteSound()" title="Tap to toggle sound">
           <video
             id="invitationVideo"
-            data-src="videos/wedding-invitation-cinematic.mp4"
+            src="videos/wedding-invitation-cinematic.mp4"
             poster="videos/posters/poster-wedding-invitation.jpg"
-            loop
+            autoplay
             muted
             playsinline
-            preload="none"
+            preload="auto"
             aria-label="Maa Sharda Utsav Lawn wedding invitation film"
           ></video>
+          <div class="video-sound-hint" id="videoSoundHint">🔊 Tap for Sound</div>
         </div>
         <div class="invitation-film-controls" aria-label="Invitation film controls">
-          <button type="button" id="btnInvitePlay" onclick="toggleInvitePlayback()" aria-label="Play invitation film">
-            <span id="invitePlayIcon" aria-hidden="true">▶</span> <span id="invitePlayText">Play invitation</span>
+          <button type="button" id="btnInviteSound" onclick="toggleInviteSound()" aria-label="Toggle sound">
+            <span id="barSoundIcon" aria-hidden="true">🔊</span> <span id="inviteMusicText">Tap for Sound</span>
           </button>
-          <button type="button" id="btnInviteSoundBar" onclick="toggleInviteSound()" aria-label="Enable or mute invitation music">
-            <span id="barSoundIcon" aria-hidden="true">🔇</span> <span id="inviteMusicText">Enable music</span>
+          <button type="button" id="btnInviteReplay" onclick="replayInviteVideo()" aria-label="Replay invitation film">
+            <span aria-hidden="true">↻</span> <span>Replay</span>
           </button>
-          <button type="button" onclick="replayInviteVideo()" aria-label="Replay invitation film">↻ <span>Replay</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ FAST-SKIMMING VENUE STORY SLIDESHOW ═══════ -->
+  <section class="quick-slideshow-section" id="quickTour" aria-labelledby="slideshowHeading">
+    <div class="wrap">
+      <div class="slideshow-header" data-reveal>
+        <div class="slideshow-pill">✦ Fast Skimming Tour · सम्पूर्ण परिसर दर्शन</div>
+        <h2 id="slideshowHeading">Explore the Venue in Seconds</h2>
+        <p>Designed for fast-moving visitors: sit back and view our grand entrance, banquet hall, celebration lawn, and wedding setups without scrolling.</p>
+      </div>
+
+      <div class="slideshow-container" data-reveal>
+        <div class="slideshow-progress-bar"><div class="slideshow-progress-fill" id="slideProgressFill"></div></div>
+        <div class="slides-wrapper" id="storySlidesWrapper">
+          <!-- Slide 1: Grand Entrance -->
+          <div class="story-slide active" data-index="0">
+            <img src="images/venue/venue-grand-entrance-clean.jpg" alt="Grand Entrance Gate &amp; Hindi Signboard" loading="eager" decoding="async">
+            <div class="story-slide-overlay">
+              <span class="story-slide-badge">01 · Grand Entrance</span>
+              <h3 class="story-slide-title">Grand Entrance &amp; Hindi Signboard</h3>
+              <p class="story-slide-desc">Our iconic illuminated landmark gate on Akbarpur Road welcomes baraats and arriving families in royal style.</p>
+            </div>
+          </div>
+          <!-- Slide 2: Illuminated Red Carpet Walkway -->
+          <div class="story-slide" data-index="1">
+            <img src="images/venue/venue-carpet-aisle-facade.jpg" alt="Illuminated Red Carpet Walkway" loading="lazy" decoding="async">
+            <div class="story-slide-overlay">
+              <span class="story-slide-badge">02 · Welcome Aisle</span>
+              <h3 class="story-slide-title">Illuminated Red Carpet Walkway</h3>
+              <p class="story-slide-desc">A regal flower-and-light lined aisle guiding bride, groom, and wedding guests into the celebration arena.</p>
+            </div>
+          </div>
+          <!-- Slide 3: Celebration Grounds & VIP Driveway -->
+          <div class="story-slide" data-index="2">
+            <img src="images/venue/venue-driveway-night.jpg" alt="Celebration Grounds &amp; VIP Driveway" loading="lazy" decoding="async">
+            <div class="story-slide-overlay">
+              <span class="story-slide-badge">03 · Sprawling Grounds</span>
+              <h3 class="story-slide-title">Spacious Grounds &amp; Star-Lit Driveway</h3>
+              <p class="story-slide-desc">Paved VIP driveway with illuminated star arches and expansive open grounds accommodating 1,000+ attendees comfortably.</p>
+            </div>
+          </div>
+          <!-- Slide 4: Covered Banquet Hall -->
+          <div class="story-slide" data-index="3">
+            <img src="images/venue/venue-event-space-2.jpg" alt="Covered Banquet Hall with Crystal Chandeliers" loading="lazy" decoding="async">
+            <div class="story-slide-overlay">
+              <span class="story-slide-badge">04 · Covered Banquet</span>
+              <h3 class="story-slide-title">Covered Banquet &amp; Crystal Chandeliers</h3>
+              <p class="story-slide-desc">Spacious covered banquet hall adorned with cascading crystal chandeliers, gold draping, and air-cooled comfort.</p>
+            </div>
+          </div>
+          <!-- Slide 5: Royal Wedding Mandap -->
+          <div class="story-slide" data-index="4">
+            <img src="images/venue/venue-event-space-1.jpg" alt="Royal Wedding Mandap &amp; Varmala Stage" loading="lazy" decoding="async">
+            <div class="story-slide-overlay">
+              <span class="story-slide-badge">05 · Royal Mandap</span>
+              <h3 class="story-slide-title">Royal Mandap &amp; Varmala Stage</h3>
+              <p class="story-slide-desc">Sanctified Vedic stage setup with ceremonial thrones, floral arches, and auspicious sacred fire surroundings.</p>
+            </div>
+          </div>
+          <!-- Slide 6: Open-Air Lawn Buffet -->
+          <div class="story-slide" data-index="5">
+            <img src="images/venue/venue-lawn-buffet-setup.jpg" alt="Open-Air Lawn Night Buffet &amp; Catering Spread" loading="lazy" decoding="async">
+            <div class="story-slide-overlay">
+              <span class="story-slide-badge">06 · Dining &amp; Catering</span>
+              <h3 class="story-slide-title">Open-Air Lawn Night Buffet</h3>
+              <p class="story-slide-desc">Extensive buffet counters with Awadhi &amp; multi-cuisine banquet setups, decorative canopies, and pleasant lawn dining.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <button type="button" class="slideshow-nav-btn slideshow-prev" onclick="prevStorySlide()" aria-label="Previous slide">❮</button>
+        <button type="button" class="slideshow-nav-btn slideshow-next" onclick="nextStorySlide()" aria-label="Next slide">❯</button>
+
+        <!-- Bottom Controls Bar -->
+        <div class="slideshow-bar">
+          <div class="slideshow-dots" id="slideshowDots" aria-label="Slide indicators">
+            <button type="button" class="slideshow-dot active" onclick="goToStorySlide(0)" aria-label="Go to slide 1"></button>
+            <button type="button" class="slideshow-dot" onclick="goToStorySlide(1)" aria-label="Go to slide 2"></button>
+            <button type="button" class="slideshow-dot" onclick="goToStorySlide(2)" aria-label="Go to slide 3"></button>
+            <button type="button" class="slideshow-dot" onclick="goToStorySlide(3)" aria-label="Go to slide 4"></button>
+            <button type="button" class="slideshow-dot" onclick="goToStorySlide(4)" aria-label="Go to slide 5"></button>
+            <button type="button" class="slideshow-dot" onclick="goToStorySlide(5)" aria-label="Go to slide 6"></button>
+          </div>
+          <div class="slideshow-counter" id="slideshowCounter">1 / 6</div>
         </div>
       </div>
     </div>
@@ -1518,6 +1609,91 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
           <div class="arrow">↗</div>
         </article>
       </div>
+
+      <!-- Catering Flexibility & 2nd Floor Expansion Policy -->
+      <div class="catering-expansion-grid" data-reveal>
+        <div class="policy-card catering-card">
+          <div class="policy-badge">🍽️ CATERING POLICY</div>
+          <h4>In-House Catering &amp; External Caterers Welcome</h4>
+          <p>Enjoy our seasoned in-house chefs preparing authentic Awadhi, North Indian, and pure vegetarian wedding feasts, <strong>OR bring your own trusted family halwais and outside caterers</strong>. We provide spacious, fully-equipped commercial kitchen and prep facilities with 24/7 power and running water.</p>
+        </div>
+        <div class="policy-card expansion-card">
+          <div class="policy-badge">🏗️ COMING SOON · EXPANSION</div>
+          <h4>2nd Floor Grand Banquet Hall &amp; Luxury Suites Under Construction</h4>
+          <p>To serve our guests even better, <strong>our grand 2nd-floor banquet hall and luxury air-conditioned bridal and guest suites are currently under construction</strong>. Expanding capacity soon for grander simultaneous functions and overnight stays.</p>
+        </div>
+      </div>
+
+      <!-- All Function & Event Types Supported -->
+      <div class="events-supported-wrap" data-reveal>
+        <div class="events-supported-head">
+          <span class="events-pill">✦ All Occasions Welcome · सर्व शुभ कार्य</span>
+          <h3>Every Celebration Has a Sacred Home Here</h3>
+          <p>From sacred Vedic samskaras to grand family milestones, political assemblies, and corporate gatherings.</p>
+        </div>
+        <div class="event-chips-grid">
+          <div class="event-chip">
+            <span class="chip-icon">💍</span>
+            <strong>Vivah Sanskar</strong>
+            <small>Grand Weddings &amp; Barat Welcome</small>
+          </div>
+          <div class="event-chip">
+            <span class="chip-icon">🌺</span>
+            <strong>Bhatwan</strong>
+            <small>Traditional Pre-Wedding Feast</small>
+          </div>
+          <div class="event-chip">
+            <span class="chip-icon">🪔</span>
+            <strong>Godh Bharai</strong>
+            <small>Auspicious Baby Shower</small>
+          </div>
+          <div class="event-chip">
+            <span class="chip-icon">🥂</span>
+            <strong>Reception</strong>
+            <small>Grand Post-Wedding Gala</small>
+          </div>
+          <div class="event-chip">
+            <span class="chip-icon">💍</span>
+            <strong>Sagai / Engagement</strong>
+            <small>Auspicious Ring Ceremony</small>
+          </div>
+          <div class="event-chip">
+            <span class="chip-icon">🌸</span>
+            <strong>Tilak Samaroh</strong>
+            <small>Traditional Tilak Rituals</small>
+          </div>
+          <div class="event-chip">
+            <span class="chip-icon">🌼</span>
+            <strong>Haldi &amp; Mehendi</strong>
+            <small>Sangeet &amp; Musical Nights</small>
+          </div>
+          <div class="event-chip">
+            <span class="chip-icon">🕉️</span>
+            <strong>Hawan, Puja &amp; Katha</strong>
+            <small>Satyanarayan Katha &amp; Griha Pravesh</small>
+          </div>
+          <div class="event-chip">
+            <span class="chip-icon">👶</span>
+            <strong>Mundan Sanskar</strong>
+            <small>Sacred First Haircut Ceremonies</small>
+          </div>
+          <div class="event-chip">
+            <span class="chip-icon">🎂</span>
+            <strong>Birthdays &amp; Anniversaries</strong>
+            <small>Private Family Celebrations</small>
+          </div>
+          <div class="event-chip">
+            <span class="chip-icon">🗳️</span>
+            <strong>Political Rallies &amp; Sabhas</strong>
+            <small>Conventions &amp; Public Jan Sabhas</small>
+          </div>
+          <div class="event-chip">
+            <span class="chip-icon">💼</span>
+            <strong>Corporate &amp; Business Meets</strong>
+            <small>Conferences, Seminars &amp; Meets</small>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1538,11 +1714,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
           <div class="cinema-video-wrap" onclick="openTheater(14)" style="cursor:pointer" title="Click to watch fullscreen in HD">
             <video src="videos/clips/aerial-view.mp4" data-src="videos/clips/aerial-view.mp4" poster="videos/posters/poster-aerial-view.jpg" loop muted playsinline preload="metadata" id="videoClipAerial"></video>
           </div>
-          <span class="cinema-top-badge">✨ 15s MIRZAPUR BGM</span>
+          <span class="cinema-top-badge">✨ 15s DEVOTIONAL BGM</span>
           <button class="cinema-mute-btn" type="button" aria-label="Toggle sound" onclick="toggleClipSound('videoClipAerial', this)">🔇</button>
           <div class="cinema-caption">
             <h3 class="cinema-title">Panoramic Aerial Drone Tour</h3>
-            <p class="cinema-desc">Continuous high-definition drone flight over Maa Sharda Utsav Lawn, set to the iconic Mirzapur theme music.</p>
+            <p class="cinema-desc">Continuous high-definition drone flight over Maa Sharda Utsav Lawn, set to the sacred bhajan “Mera Aapki Kripa Se Sab Kaam Ho Raha Hai”.</p>
             <div class="cinema-action-row">
               <button type="button" class="cinema-watch-btn" onclick="openTheater(14)">Watch Fullscreen ↗</button>
               <span style="font-size:11px;color:var(--gold);font-weight:600">Aerial Drone</span>
@@ -1550,16 +1726,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
           </div>
         </article>
 
-        <!-- Clip 2: Outdoor Walkthrough with Mirzapur BGM -->
+        <!-- Clip 2: Outdoor Walkthrough with Devotional BGM -->
         <article class="cinema-card" id="cardClipWalkthrough">
           <div class="cinema-video-wrap" onclick="openTheater(15)" style="cursor:pointer" title="Click to watch fullscreen in HD">
             <video src="videos/clips/outdoor-walkthrough.mp4" data-src="videos/clips/outdoor-walkthrough.mp4" poster="videos/posters/poster-outdoor-walkthrough.jpg" loop muted playsinline preload="metadata" id="videoClipWalkthrough"></video>
           </div>
-          <span class="cinema-top-badge">✨ 12s MIRZAPUR BGM</span>
+          <span class="cinema-top-badge">✨ 12s DEVOTIONAL BGM</span>
           <button class="cinema-mute-btn" type="button" aria-label="Toggle sound" onclick="toggleClipSound('videoClipWalkthrough', this)">🔇</button>
           <div class="cinema-caption">
             <h3 class="cinema-title">Grand Garden Walkthrough &amp; Entry</h3>
-            <p class="cinema-desc">Complete entrance approach, lush celebration gardens, and night tents set to the energetic Mirzapur background score.</p>
+            <p class="cinema-desc">Complete entrance approach, lush celebration gardens, and night tents with the complete verse of “Mera Aapki Kripa Se Sab Kaam Ho Raha Hai”.</p>
             <div class="cinema-action-row">
               <button type="button" class="cinema-watch-btn" onclick="openTheater(15)">Watch Fullscreen ↗</button>
               <span style="font-size:11px;color:var(--gold);font-weight:600">Garden Walkway</span>
@@ -1601,16 +1777,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
           </div>
         </article>
 
-        <!-- Clip 2: Sacred Aarti Stage Blessing with Aapki Kripa BGM -->
+        <!-- Clip 2: Sacred Aarti Stage Blessing -->
         <article class="cinema-card" id="cardClip2">
           <div class="cinema-video-wrap">
             <video data-src="videos/clips/clip-sacred-aarti.mp4" poster="videos/posters/poster-clip-aarti.jpg" loop muted playsinline preload="none" id="videoClip2"></video>
           </div>
-          <span class="cinema-top-badge">✨ 12s AAPKI KRIPA BGM</span>
+          <span class="cinema-top-badge">✨ 12s BLESSING</span>
           <button class="cinema-mute-btn" type="button" aria-label="Toggle sound" onclick="toggleClipSound('videoClip2', this)">🔇</button>
           <div class="cinema-caption">
             <h3 class="cinema-title">Sacred Ganga Aarti Ritual</h3>
-            <p class="cinema-desc">Priests performing divine multi-tiered brass lamp aarti on central stage, set to the sacred bhajan “Mera Aapki Kripa Se Sab Kaam Ho Raha Hai”.</p>
+            <p class="cinema-desc">Priests performing divine multi-tiered brass lamp aarti on central stage.</p>
             <div class="cinema-action-row">
               <button type="button" class="cinema-watch-btn" onclick="openTheater(1)">Watch Full Film ↗</button>
               <span style="font-size:11px;color:var(--gold);font-weight:600">Royal Stage</span>
@@ -1618,16 +1794,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
           </div>
         </article>
 
-        <!-- Clip 4: Night Lawn & DJ Lighting with Mirzapur BGM -->
+        <!-- Clip 4: Night Lawn & DJ Lighting -->
         <article class="cinema-card" id="cardClip4">
           <div class="cinema-video-wrap">
             <video data-src="videos/clips/clip-night-lawn.mp4" poster="videos/posters/poster-clip-lawn.jpg" loop muted playsinline preload="none" id="videoClip4"></video>
           </div>
-          <span class="cinema-top-badge">✨ 12s MIRZAPUR BGM</span>
+          <span class="cinema-top-badge">✨ 12s NIGHT GROUNDS</span>
           <button class="cinema-mute-btn" type="button" aria-label="Toggle sound" onclick="toggleClipSound('videoClip4', this)">🔇</button>
           <div class="cinema-caption">
             <h3 class="cinema-title">Celebration Lawn &amp; DJ</h3>
-            <p class="cinema-desc">Festive illumination towers and lit floral canopy set to the celebratory Mirzapur soundtrack.</p>
+            <p class="cinema-desc">Festive illumination towers and lit floral canopy under the night sky.</p>
             <div class="cinema-action-row">
               <button type="button" class="cinema-watch-btn" onclick="openTheater(0)">Watch Full Film ↗</button>
               <span style="font-size:11px;color:var(--gold);font-weight:600">Open Grounds</span>
@@ -1782,52 +1958,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
         </article>
       </div>
 
-      <!-- Comprehensive Media Vault Grid (14 Curated Items) -->
+      <!-- Comprehensive Media Vault Grid (10 Authentic Venue Photographs) -->
       <div class="media-vault-grid" id="mediaVaultGrid" data-reveal>
-        <!-- Item 0: Full Film 1 -->
-        <div class="vault-card" data-category="films" onclick="openTheater(0)">
-          <img src="videos/posters/poster-full-celebration-film.jpg" alt="Full-Length Celebration Showcase" loading="lazy" decoding="async">
-          <span class="vault-card-badge">🎬 FULL FILM</span>
-          <div class="vault-play-icon">▶</div>
-          <div class="vault-card-caption">
-            Full Celebration Showcase
-            <small>1:50 Min · Untouched Original Audio</small>
-          </div>
-        </div>
-
-        <!-- Item 1: Full Film 2 -->
-        <div class="vault-card" data-category="films" onclick="openTheater(1)">
-          <img src="videos/posters/poster-sacred-aarti.jpg" alt="Sacred Stage Aarti &amp; Traditional Rituals" loading="lazy" decoding="async">
-          <span class="vault-card-badge">🎬 FULL FILM</span>
-          <div class="vault-play-icon">▶</div>
-          <div class="vault-card-caption">
-            Sacred Stage Aarti Ceremony
-            <small>1:12 Min · Traditional Vedic Blessing</small>
-          </div>
-        </div>
-
-        <!-- Item 2: Full Film 3 -->
-        <div class="vault-card" data-category="films" onclick="openTheater(2)">
-          <img src="videos/posters/poster-venue-tour.jpg" alt="Covered Banquet Hall &amp; Night Grounds Tour" loading="lazy" decoding="async">
-          <span class="vault-card-badge">🎬 FULL FILM</span>
-          <div class="vault-play-icon">▶</div>
-          <div class="vault-card-caption">
-            Covered Banquet &amp; Grounds Tour
-            <small>1:11 Min · Mirzapur Theme Soundtrack</small>
-          </div>
-        </div>
-
-        <!-- Item 3: Full Film 4 -->
-        <div class="vault-card" data-category="films" onclick="openTheater(3)">
-          <img src="videos/posters/poster-full-celebration-2.jpg" alt="Live Celebration &amp; Mandap Walkthrough" loading="lazy" decoding="async">
-          <span class="vault-card-badge">🎬 FULL FILM</span>
-          <div class="vault-play-icon">▶</div>
-          <div class="vault-card-caption">
-            Live Celebration Walkthrough
-            <small>35s Film · Authentic Live Wedding Capture</small>
-          </div>
-        </div>
-
         <!-- Item 4: Photo Illuminated Red Carpet Walkway & Banquet Hall (NEW) -->
         <div class="vault-card" data-category="exterior" onclick="openTheater(4)">
           <img src="images/venue/venue-carpet-aisle-facade.jpg" alt="Illuminated Red Carpet Walkway &amp; Modern Banquet Hall" loading="lazy" decoding="async">
@@ -2381,25 +2513,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       title: 'Authentic Circular Durga Maa Medallion',
       desc: 'The sacred red circular emblem of Maa Durga featured prominently on the grand entrance signboard of Maa Sharda Utsav Lawn.'
     },
-    // 14: Clip 1 (Panoramic Aerial Drone Tour with Mirzapur BGM)
+    // 14: Clip 1 (Panoramic Aerial Drone Tour with Devotional BGM)
     {
       type: 'video',
       src: 'videos/clips/aerial-view.mp4',
       poster: 'videos/posters/poster-aerial-view.jpg',
       category: 'highlight',
-      badge: '✨ Mirzapur BGM Clip (15s)',
+      badge: '✨ Devotional BGM Clip (15s)',
       title: 'Panoramic Aerial Drone Tour',
-      desc: 'High-definition continuous drone flight sweeping over Maa Sharda Utsav Lawn, set to the iconic Mirzapur theme music.'
+      desc: 'High-definition continuous drone shot sweeping over Maa Sharda Utsav Lawn with the sacred song "Mera Aapki Kripa Se Sab Kaam Ho Raha Hai".'
     },
-    // 15: Clip 2 (Grand Garden Walkthrough with Mirzapur BGM)
+    // 15: Clip 2 (Grand Garden Walkthrough with Devotional BGM)
     {
       type: 'video',
       src: 'videos/clips/outdoor-walkthrough.mp4',
       poster: 'videos/posters/poster-outdoor-walkthrough.jpg',
       category: 'highlight',
-      badge: '✨ Mirzapur BGM Clip (12s)',
+      badge: '✨ Devotional BGM Clip (12s)',
       title: 'Grand Garden Walkthrough & Entry',
-      desc: 'Entrance approach, manicured garden walkway, and illuminated celebration canopies set to the energetic Mirzapur background score.'
+      desc: 'Entrance approach, manicured garden walkway, and illuminated celebration canopies set to the full verse of "Mera Aapki Kripa Se Sab Kaam Ho Raha Hai".'
     },
     // 16: Highlight 1 (Illuminated Gateway)
     {
@@ -2566,59 +2698,190 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
     document.querySelectorAll('.cinema-video-wrap video[data-src]').forEach(v => clipObserver.observe(v));
   }
 
-  // Invitation film: poster-first. The large MP4 is fetched only after a visitor chooses to play.
-  function ensureInvitationVideoLoaded(vid) {
-    if (!vid) return null;
-    if (!vid.getAttribute('src') && vid.dataset.src) {
-      vid.src = vid.dataset.src;
-      vid.load();
+  // ── Royal Invitation Video Autoplay & Controls ──
+  const inviteVid = document.getElementById("invitationVideo");
+  const barSoundIcon = document.getElementById("barSoundIcon");
+  const inviteMusicText = document.getElementById("inviteMusicText");
+  const btnInviteReplay = document.getElementById("btnInviteReplay");
+  const videoSoundHint = document.getElementById("videoSoundHint");
+
+  function startInvitationAutoplay() {
+    if (!inviteVid) return;
+    inviteVid.muted = true;
+    const playPromise = inviteVid.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(function() {
+        // Fallback: start on first touch/click anywhere if browser policy requires it
+        function startOnGesture() {
+          if (inviteVid.paused && !inviteVid.ended) {
+            inviteVid.play().catch(function() {});
+          }
+          window.removeEventListener("click", startOnGesture);
+          window.removeEventListener("touchstart", startOnGesture);
+        }
+        window.addEventListener("click", startOnGesture, { once: true });
+        window.addEventListener("touchstart", startOnGesture, { once: true });
+      });
     }
-    return vid;
   }
 
-  function syncInvitationPlayButton() {
-    const vid = document.getElementById("invitationVideo");
-    const label = document.getElementById("invitePlayText");
-    const icon = document.getElementById("invitePlayIcon");
-    const button = document.getElementById("btnInvitePlay");
-    if (!vid) return;
-    const playing = !vid.paused && !vid.ended;
-    if (label) label.textContent = playing ? "Pause invitation" : "Play invitation";
-    if (icon) icon.textContent = playing ? "Ⅱ" : "▶";
-    if (button) button.setAttribute("aria-label", playing ? "Pause invitation film" : "Play invitation film");
+  if (inviteVid) {
+    if (document.readyState === "complete" || document.readyState === "interactive") {
+      startInvitationAutoplay();
+    } else {
+      window.addEventListener("DOMContentLoaded", startInvitationAutoplay);
+    }
+
+    // When invitation finishes playing: stop and highlight replay option
+    inviteVid.addEventListener("ended", function() {
+      if (btnInviteReplay) {
+        btnInviteReplay.classList.add("pulse-replay");
+        btnInviteReplay.style.borderColor = "var(--ms-gold, #c4a16a)";
+        btnInviteReplay.style.background = "rgba(196,161,106,0.22)";
+      }
+      if (videoSoundHint) {
+        videoSoundHint.textContent = "↻ Replay Invitation";
+        videoSoundHint.style.opacity = "1";
+      }
+    });
+
+    inviteVid.addEventListener("play", function() {
+      if (btnInviteReplay) {
+        btnInviteReplay.classList.remove("pulse-replay");
+        btnInviteReplay.style.borderColor = "";
+        btnInviteReplay.style.background = "";
+      }
+    });
   }
-
-  const invitationVideo = document.getElementById("invitationVideo");
-  invitationVideo?.addEventListener("play", syncInvitationPlayButton);
-  invitationVideo?.addEventListener("pause", syncInvitationPlayButton);
-  invitationVideo?.addEventListener("ended", syncInvitationPlayButton);
-
-  window.toggleInvitePlayback = function() {
-    const vid = ensureInvitationVideoLoaded(document.getElementById("invitationVideo"));
-    if (!vid) return;
-    if (vid.paused || vid.ended) vid.play().catch(() => {});
-    else vid.pause();
-    syncInvitationPlayButton();
-  };
 
   window.toggleInviteSound = function() {
-    const vid = ensureInvitationVideoLoaded(document.getElementById("invitationVideo"));
-    const icon = document.getElementById("barSoundIcon");
-    const label = document.getElementById("inviteMusicText");
-    if (!vid) return;
-    vid.muted = !vid.muted;
-    if (!vid.muted) vid.play().catch(() => {});
-    if (icon) icon.textContent = vid.muted ? "🔇" : "🔊";
-    if (label) label.textContent = vid.muted ? "Enable music" : "Mute music";
+    if (!inviteVid) return;
+    inviteVid.muted = !inviteVid.muted;
+    if (inviteVid.paused && !inviteVid.ended) {
+      inviteVid.play().catch(function() {});
+    }
+    const isMuted = inviteVid.muted;
+    if (barSoundIcon) barSoundIcon.textContent = isMuted ? "🔇" : "🔊";
+    if (inviteMusicText) inviteMusicText.textContent = isMuted ? "Sound Off" : "Sound On";
+    if (videoSoundHint) {
+      videoSoundHint.textContent = isMuted ? "🔇 Sound Off" : "🔊 Sound On";
+      videoSoundHint.style.opacity = "1";
+      setTimeout(function() {
+        if (!inviteVid.ended) videoSoundHint.style.opacity = "";
+      }, 1500);
+    }
   };
 
   window.replayInviteVideo = function() {
-    const vid = ensureInvitationVideoLoaded(document.getElementById("invitationVideo"));
-    if (!vid) return;
-    try { vid.currentTime = 0; } catch (_) {}
-    vid.play().catch(() => {});
-    syncInvitationPlayButton();
+    if (!inviteVid) return;
+    try { inviteVid.currentTime = 0; } catch (_) {}
+    // Visitor explicitly asked to replay - unmute so they can hear it
+    inviteVid.muted = false;
+    if (barSoundIcon) barSoundIcon.textContent = "🔊";
+    if (inviteMusicText) inviteMusicText.textContent = "Sound On";
+    if (videoSoundHint) videoSoundHint.style.opacity = "";
+
+    inviteVid.play().catch(function() {
+      // If browser prevents unmuted audio without direct element click
+      inviteVid.muted = true;
+      inviteVid.play().catch(function() {});
+      if (barSoundIcon) barSoundIcon.textContent = "🔇";
+      if (inviteMusicText) inviteMusicText.textContent = "Tap for Sound";
+    });
+
+    if (btnInviteReplay) {
+      btnInviteReplay.classList.remove("pulse-replay");
+      btnInviteReplay.style.borderColor = "";
+      btnInviteReplay.style.background = "";
+    }
   };
+
+  // ── Fast-Skimming Story Slideshow Controller ──
+  const storySlides = Array.from(document.querySelectorAll("#storySlidesWrapper .story-slide"));
+  const storyDots = Array.from(document.querySelectorAll("#slideshowDots .slideshow-dot"));
+  const slideCounter = document.getElementById("slideshowCounter");
+  const slideProgressFill = document.getElementById("slideProgressFill");
+  let currentStoryIndex = 0;
+  let storyInterval = null;
+  const STORY_DURATION = 3800; // 3.8s per slide
+
+  function updateStorySlide(index) {
+    if (!storySlides.length) return;
+    currentStoryIndex = (index + storySlides.length) % storySlides.length;
+    storySlides.forEach(function(slide, i) {
+      slide.classList.toggle("active", i === currentStoryIndex);
+    });
+    storyDots.forEach(function(dot, i) {
+      dot.classList.toggle("active", i === currentStoryIndex);
+    });
+    if (slideCounter) {
+      slideCounter.textContent = (currentStoryIndex + 1) + " / " + storySlides.length;
+    }
+    // Reset progress animation
+    if (slideProgressFill) {
+      slideProgressFill.style.transition = "none";
+      slideProgressFill.style.width = "0%";
+      void slideProgressFill.offsetWidth; // trigger reflow
+      slideProgressFill.style.transition = "width " + STORY_DURATION + "ms linear";
+      slideProgressFill.style.width = "100%";
+    }
+  }
+
+  window.nextStorySlide = function() {
+    updateStorySlide(currentStoryIndex + 1);
+    resetStoryTimer();
+  };
+
+  window.prevStorySlide = function() {
+    updateStorySlide(currentStoryIndex - 1);
+    resetStoryTimer();
+  };
+
+  window.goToStorySlide = function(index) {
+    updateStorySlide(index);
+    resetStoryTimer();
+  };
+
+  function startStoryTimer() {
+    stopStoryTimer();
+    updateStorySlide(currentStoryIndex);
+    storyInterval = setInterval(function() {
+      updateStorySlide(currentStoryIndex + 1);
+    }, STORY_DURATION);
+  }
+
+  function stopStoryTimer() {
+    if (storyInterval) {
+      clearInterval(storyInterval);
+      storyInterval = null;
+    }
+  }
+
+  function resetStoryTimer() {
+    stopStoryTimer();
+    startStoryTimer();
+  }
+
+  const slideshowContainer = document.querySelector(".slideshow-container");
+  if (slideshowContainer) {
+    slideshowContainer.addEventListener("mouseenter", stopStoryTimer);
+    slideshowContainer.addEventListener("mouseleave", startStoryTimer);
+    // Touch swipe support
+    let touchStartX = 0;
+    slideshowContainer.addEventListener("touchstart", function(e) {
+      touchStartX = e.touches[0].clientX;
+      stopStoryTimer();
+    }, { passive: true });
+    slideshowContainer.addEventListener("touchend", function(e) {
+      const touchEndX = e.changedTouches[0].clientX;
+      const diff = touchStartX - touchEndX;
+      if (diff > 40) window.nextStorySlide();
+      else if (diff < -40) window.prevStorySlide();
+      startStoryTimer();
+    }, { passive: true });
+
+    startStoryTimer();
+  }
 </script>
 </body>
 </html>
