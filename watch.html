@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watch Venue Video — Maa Sharda Utsav Lawn</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="images/brand/favicon-64.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, "Segoe UI", system-ui, sans-serif;
+      background: #1b0910;
+      color: #f8f1e8;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+    }
+    header {
+      padding: 12px 16px;
+      background: rgba(43,17,25,.96);
+      border-bottom: 1px solid rgba(196,161,106,.28);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #fff8f0; font-weight: 700; font-size: 14px; }
+    .brand img { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #c4a16a; }
+    .btn {
+      padding: 8px 14px; border-radius: 6px; text-decoration: none;
+      background: #c4a16a; color: #2b1119; font-size: 12px; font-weight: 700;
+    }
+    main { width: min(100%, 960px); margin: 0 auto; padding: 18px 14px 40px; flex: 1; }
+    .player-box {
+      background: #000; border-radius: 10px; overflow: hidden;
+      border: 1px solid rgba(214,184,140,.45);
+      box-shadow: 0 20px 50px rgba(0,0,0,.6);
+    }
+    video { width: 100%; max-height: 68vh; display: block; background: #000; }
+    .meta { padding: 14px 4px 18px; }
+    .meta h1 { font-size: 20px; color: #fff8f0; margin-bottom: 4px; }
+    .meta p { font-size: 13px; color: rgba(248,241,232,.72); }
+    .list-title { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #c4a16a; margin: 10px 0; }
+    .playlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .pl-btn {
+      text-align: left; background: rgba(255,255,255,.06); border: 1px solid rgba(214,184,140,.25);
+      color: #f8f1e8; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 12.5px;
+    }
+    .pl-btn.active { background: rgba(196,161,106,.22); border-color: #c4a16a; }
+    .pl-btn small { display: block; color: #c4a16a; font-size: 10.5px; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="brand">
+      <img src="images/brand/durga-circle-logo.png" alt="">
+      <span>माँ शारदा उत्सव लॉन</span>
+    </a>
+    <a href="index.html#gallery" class="btn">All Photos &amp; 3D Tour ↗</a>
+  </header>
+
+  <main>
+    <div class="player-box">
+      <video id="player" controls playsinline preload="metadata"></video>
+    </div>
+    <div class="meta">
+      <h1 id="vTitle">Evening Lawn &amp; Buffet Celebration Tour</h1>
+      <p id="vDesc">Tap play to watch in HD on mobile or desktop.</p>
+    </div>
+
+    <div class="list-title">All Venue Videos</div>
+    <div class="playlist" id="playlist"></div>
+  </main>
+
+  <script>
+    const VIDEOS = {
+      evening: { title: "Evening Lawn & Buffet Celebration Tour", desc: "1:49 Min · LED seating, buffet counters & lawn.", src: "videos/full/evening-lawn-celebration-tour.mp4", poster: "videos/posters/poster-evening-lawn-tour.jpg" },
+      full1: { title: "Full-Length Celebration Showcase", desc: "1:50 Min · Uncut celebration with original audio.", src: "videos/full/full-celebration-film.mp4", poster: "videos/posters/poster-full-celebration-film.jpg" },
+      aarti: { title: "Sacred Stage Aarti Ceremony", desc: "1:12 Min · Live Ganga Aarti on central stage.", src: "videos/full/sacred-aarti-ceremony.mp4", poster: "videos/posters/poster-sacred-aarti.jpg" },
+      tour: { title: "Covered Banquet & Night Grounds Tour", desc: "1:11 Min · Chandelier hall & DJ lawn.", src: "videos/full/venue-grand-tour.mp4", poster: "videos/posters/poster-venue-tour.jpg" },
+      walk: { title: "Live Mandap Walkthrough", desc: "0:35 Sec · Guest arrival & celebration grounds.", src: "videos/uploads/full-celebration-video-2.mp4", poster: "videos/posters/poster-full-celebration-2.jpg" },
+      "clip-evening": { title: "Evening Buffet & Star Lights", desc: "12s Highlight Clip", src: "videos/clips/clip-evening-buffet-lawn.mp4", poster: "images/venue/venue-evening-buffet-wide.jpg" },
+      aerial: { title: "Panoramic Aerial Drone Tour", desc: "15s Highlight Clip", src: "videos/clips/aerial-view.mp4", poster: "videos/posters/poster-aerial-view.jpg" },
+      garden: { title: "Grand Garden Walkthrough", desc: "12s Highlight Clip", src: "videos/clips/outdoor-walkthrough.mp4", poster: "videos/posters/poster-outdoor-walkthrough.jpg" },
+      gateway: { title: "Illuminated Grand Gateway", desc: "5s Highlight Clip", src: "videos/uploads/illuminated-entrance-highlight.mp4", poster: "videos/posters/poster-entrance-highlight.jpg" },
+      banquet: { title: "Crystal Banquet Walkway", desc: "4s Highlight Clip", src: "videos/uploads/illuminated-banquet-highlight.mp4", poster: "videos/posters/poster-banquet-highlight.jpg" },
+      "clip-aarti": { title: "Sacred Stage Aarti Clip", desc: "12s Highlight Clip", src: "videos/clips/clip-sacred-aarti.mp4", poster: "videos/posters/poster-clip-aarti.jpg" }
+    };
+
+    const player = document.getElementById("player");
+    const vTitle = document.getElementById("vTitle");
+    const vDesc = document.getElementById("vDesc");
+    const playlist = document.getElementById("playlist");
+
+    function loadVideo(key, autoplay) {
+      const item = VIDEOS[key] || VIDEOS.evening;
+      player.src = item.src;
+      player.poster = item.poster;
+      vTitle.textContent = item.title;
+      vDesc.textContent = item.desc;
+      document.querySelectorAll(".pl-btn").forEach(b => b.classList.toggle("active", b.dataset.key === key));
+      if (autoplay) player.play().catch(() => {});
+    }
+
+    Object.entries(VIDEOS).forEach(([key, item]) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pl-btn";
+      btn.dataset.key = key;
+      btn.innerHTML = `<strong>▶ ${item.title}</strong><small>${item.desc}</small>`;
+      btn.onclick = () => loadVideo(key, true);
+      playlist.appendChild(btn);
+    });
+
+    const params = new URLSearchParams(location.search);
+    const initial = params.get("v") || "evening";
+    loadVideo(initial, true);
+  </script>
+</body>
+</html>
