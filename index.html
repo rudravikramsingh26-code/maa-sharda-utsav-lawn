@@ -1711,6 +1711,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       <!-- Filter Navigation Tabs -->
       <div class="media-filters" data-reveal>
         <button type="button" class="media-filter-btn active" onclick="filterMedia('all', this)">✦ All (17)</button>
+        <button type="button" class="media-filter-btn photo-single-btn" onclick="openSinglePhotoMode()">🖼️ 1 Photo at a Time</button>
         <button type="button" class="media-filter-btn" onclick="filterMedia('films', this)">🎬 Full Films (5)</button>
         <button type="button" class="media-filter-btn" onclick="filterMedia('exterior', this)">🏛️ Facade &amp; Lawns (3)</button>
         <button type="button" class="media-filter-btn" onclick="filterMedia('banquet', this)">🍽️ Dining &amp; Mandap (6)</button>
@@ -2463,11 +2464,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   ];
 
   let currentTheaterIndex = 0;
+  let activeTheaterList = mediaItems;
 
-  window.openTheater = function(index) {
-    if (index < 0 || index >= mediaItems.length) return;
+  window.openSinglePhotoMode = function() {
+    activeTheaterList = mediaItems.filter(m => m.type === 'image');
+    openTheaterFromList(0, activeTheaterList);
+  };
+
+  function openTheaterFromList(index, list) {
+    if (!list || index < 0 || index >= list.length) return;
     currentTheaterIndex = index;
-    const item = mediaItems[index];
+    const item = list[index];
     const modal = document.getElementById('theaterModal');
     const wrap = document.getElementById('theaterMediaWrap');
     const tag = document.getElementById('theaterTag');
@@ -2477,10 +2484,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 
     if (!modal || !wrap) return;
 
+    // Pause any other playing videos smoothly before opening
+    document.querySelectorAll('video').forEach(v => {
+      if (!wrap.contains(v) && !v.paused) v.pause();
+    });
+
     tag.textContent = item.badge;
     title.textContent = item.title;
     desc.textContent = item.desc;
-    counter.textContent = `${index + 1} / ${mediaItems.length}`;
+    counter.textContent = `${index + 1} / ${list.length}`;
 
     wrap.innerHTML = '';
     if (item.type === 'video') {
@@ -2490,20 +2502,37 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       vid.controls = true;
       vid.autoplay = true;
       vid.playsInline = true;
+      vid.preload = 'auto';
       vid.style.width = '100%';
       vid.style.height = '100%';
       vid.style.objectFit = 'contain';
       wrap.appendChild(vid);
+      vid.play().catch(() => {});
     } else {
       const img = document.createElement('img');
       img.src = item.src;
       img.alt = item.title;
+      img.decoding = 'async';
       wrap.appendChild(img);
     }
 
     modal.classList.add('active');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+  }
+
+  window.openTheater = function(index) {
+    const item = mediaItems[index];
+    if (!item) return;
+    if (item.type === 'image') {
+      const photosOnly = mediaItems.filter(m => m.type === 'image');
+      const photoIdx = photosOnly.indexOf(item);
+      activeTheaterList = photosOnly;
+      openTheaterFromList(photoIdx >= 0 ? photoIdx : 0, photosOnly);
+    } else {
+      activeTheaterList = mediaItems;
+      openTheaterFromList(index, mediaItems);
+    }
   };
 
   window.closeTheater = function() {
@@ -2521,14 +2550,28 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   };
 
   window.nextTheaterItem = function() {
-    let nextIdx = (currentTheaterIndex + 1) % mediaItems.length;
-    openTheater(nextIdx);
+    if (!activeTheaterList.length) return;
+    let nextIdx = (currentTheaterIndex + 1) % activeTheaterList.length;
+    openTheaterFromList(nextIdx, activeTheaterList);
   };
 
   window.prevTheaterItem = function() {
-    let prevIdx = (currentTheaterIndex - 1 + mediaItems.length) % mediaItems.length;
-    openTheater(prevIdx);
+    if (!activeTheaterList.length) return;
+    let prevIdx = (currentTheaterIndex - 1 + activeTheaterList.length) % activeTheaterList.length;
+    openTheaterFromList(prevIdx, activeTheaterList);
   };
+
+  // Touch swipe navigation inside Theater Modal for mobile
+  let theaterTouchX = 0;
+  const theaterMediaWrap = document.getElementById('theaterMediaWrap');
+  theaterMediaWrap?.addEventListener('touchstart', (e) => {
+    theaterTouchX = e.touches[0].clientX;
+  }, { passive: true });
+  theaterMediaWrap?.addEventListener('touchend', (e) => {
+    const diff = theaterTouchX - e.changedTouches[0].clientX;
+    if (diff > 45) nextTheaterItem();
+    else if (diff < -45) prevTheaterItem();
+  }, { passive: true });
 
   // Keyboard navigation for Theater Modal
   document.addEventListener('keydown', (e) => {

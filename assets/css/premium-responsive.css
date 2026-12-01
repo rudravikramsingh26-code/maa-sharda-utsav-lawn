@@ -473,3 +473,27 @@ header.scrolled{box-shadow:0 10px 30px rgba(44,24,16,.075)!important}
   html{scroll-behavior:auto}
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Smooth Theater / 1-Photo-at-a-Time Opening & Switching */
+.theater-backdrop{
+  transition:opacity .28s ease,visibility .28s ease!important;
+}
+.theater-container{
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s ease!important;
+  transform:scale(.96);opacity:0;
+}
+.theater-backdrop.active .theater-container{
+  transform:scale(1);opacity:1;
+}
+@keyframes theaterMediaFade{
+  from{opacity:0;transform:scale(.985)}
+  to{opacity:1;transform:scale(1)}
+}
+.theater-media-wrap img,.theater-media-wrap video{
+  animation:theaterMediaFade .26s ease-out both;
+}
+.media-filter-btn.photo-single-btn{
+  background:rgba(196,161,106,.22)!important;
+  border-color:var(--ms-gold)!important;
+  color:#fff8f0!important;
+}
